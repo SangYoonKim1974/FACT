@@ -111,9 +111,11 @@ ModelSim을 이용한 RTL 시뮬레이션과 HBE-Combo III FPGA
 
 ## 6. 전체 시스템 구성도 (System Architecture)
 
-### 하드웨어 블록 구성 초안
+### 전체 시스템 아키텍처 이미지 (설계 초안)
 
-![F.A.C.T. 시스템 아키텍처. HBE-Combo III FPGA의 프로세서 코어, 버스, 주변장치 인터페이스와 외부 제어 연결](images/fact-system-architecture.png)
+[![F.A.C.T. 전체 시스템 아키텍처. HBE-Combo III FPGA의 프로세서 코어, 버스, 주변장치 인터페이스와 외부 제어 연결](images/fact-system-architecture.png)](images/fact-system-architecture.png)
+
+이미지를 클릭하면 원본 크기로 볼 수 있다.
 
 PC는 RS-232를 통해 FPGA와 통신하며, 사용자는 보드의 버튼과 스위치로 입력한다. 블록 구성도는 Program ROM, Control Unit, Register File, ALU로 이루어진 프로세서 코어와 주소 디코더를 통해 연결되는 7-Segment, Step Motor, PIEZO, Character LCD, UART, Timer/GPIO를 보여준다. 각 블록의 구현 범위와 인터페이스는 시스템 요구사항 및 RTL 설계 단계에서 확정한다.
 
@@ -610,4 +612,3 @@ flowchart TD
 FPGA-based Automation Control Technology
 
 From Digital Hardware Control to AI-based Automation
-
