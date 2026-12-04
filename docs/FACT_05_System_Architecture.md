@@ -1,39 +1,89 @@
 # F.A.C.T. V1.0 전체 시스템 구성도
 
 **DAY 1 — STEP 4**  
-**문서 상태** V1.0 아키텍처 구성 기준
+**문서 상태** V1.0 아키텍처 구성 기준  
+**편집 이력** 계층형 흐름도 구성으로 개정 (2026.12.04)
 
 `FACT_TOP`은 HBE-Combo III FPGA의 클럭, 리셋, 외부 입출력과 하위 모듈을 연결한다. `FACT_FSM`이 운전 상태와 주변장치 제어를 담당하고, 현재 수량·작업 목표·회전 방향은 전용 레지스터에 저장한다.
 
 ## 1. 모듈 구성과 신호 흐름
 
-### 전체 흐름
+<a name="system-overview"></a>
 
-보드 버튼·스위치 또는 PC 명령에서 시작한다. 아래 흐름에서 단계 제목을 클릭하면 해당 단계의 상세 구성도가 바로 펼쳐진다.
+### 1.1. Level 0 — 전체 시스템 흐름
+
+보드 입력 또는 PC 명령에서 시작하여 입력 처리, 연산 및 상태 판단을 거쳐 장치 제어와 상태 응답으로 이어진다.
+
+```mermaid
+flowchart TD
+    A["1. 입력 받기"] --> B["2. 입력 데이터 처리"]
+    B --> C["3. 연산 및 비교"]
+    B --> D["4. 시스템 상태 판단"]
+    C <-->|계수 제어·목표 도달| D
+    D --> E["5. 장비 및 출력 제어"]
+    C --> F["6. 상태 표시 및 통신"]
+    D --> F
+    B -->|상태 조회 요청| F
+```
+
+> 개념적 기능 흐름이며 실제 RTL 모듈은 병렬로 동작한다. 아래 링크로 이동한 후 상세 제목을 클릭하면 흐름도가 펼쳐진다.
+
+| 단계 | 상세 흐름 바로가기 |
+|---|---|
+| 01 | [입력 받기](#flow-01) |
+| 02 | [입력 데이터 처리](#flow-02) |
+| 03 | [연산 및 비교](#flow-03) |
+| 04 | [시스템 상태 판단](#flow-04) |
+| 05 | [장비 및 출력 제어](#flow-05) |
+| 06 | [상태 표시 및 통신](#flow-06) |
+
+### 1.2. Level 1 — 단계별 상세 흐름
+
+<a name="flow-01"></a>
 
 <details>
-<summary><strong>1. 입력 받기</strong></summary>
+<summary><strong>1. 입력 받기 — 상세 흐름 보기</strong></summary>
 
-보드 입력과 PC 명령을 FSM이 처리할 수 있는 이벤트로 변환한다.
+보드 버튼·스위치와 PC 명령을 수신한다.
 
 ```mermaid
 flowchart TD
     BOARD["보드 버튼·스위치"] --> INPUT["입력 동기화·디바운싱"]
     PC["PC 터미널"] -->|RS-232 수신| RX["UART RX"]
-    INPUT -->|이벤트·목표·방향| CMD["로컬·PC 명령 처리"]
-    RX -->|수신 바이트·유효 신호| CMD
-    CMD -->|운전 명령·제품 감지·오류| FSM["FACT_FSM"]
-    CMD -->|목표·방향 설정값| DATA["전용 레지스터"]
+    INPUT --> NEXT["입력 데이터 처리"]
+    RX --> NEXT
 ```
 
 </details>
 
-↓ 명령과 제품 감지 이벤트
+[전체 흐름으로 돌아가기](#system-overview)
+
+<a name="flow-02"></a>
 
 <details>
-<summary><strong>2. 상태와 수량 판단하기</strong></summary>
+<summary><strong>2. 입력 데이터 처리 — 상세 흐름 보기</strong></summary>
 
-FSM이 운전 상태를 정하고 ALU가 다음 수량과 목표 도달 여부를 계산한다.
+보드와 PC 명령을 공통 이벤트로 정리한다. 동시 입력 우선순위는 요구사항 정의서를 기준으로 검증한다.
+
+```mermaid
+flowchart TD
+    INPUT["입력 동기화·디바운싱"] -->|이벤트·목표·방향| CMD["로컬·PC 명령 처리"]
+    RX["UART RX"] -->|수신 바이트·유효 신호| CMD
+    CMD -->|운전 명령·제품 감지·오류| FSM["FACT_FSM"]
+    CMD -->|목표·방향 설정값| DATA["전용 레지스터"]
+    CMD -->|조회 요청| STATUS["상태 응답 생성"]
+```
+
+</details>
+
+[전체 흐름으로 돌아가기](#system-overview)
+
+<a name="flow-03"></a>
+
+<details>
+<summary><strong>3. 연산 및 비교 — 상세 흐름 보기</strong></summary>
+
+RUN에서 유효한 제품 감지가 발생하면 다음 수량을 계산하고 증가 후 수량으로 목표 도달 여부를 판단한다.
 
 ```mermaid
 flowchart TD
@@ -45,33 +95,101 @@ flowchart TD
 
 </details>
 
-↓ 처리 결과가 아래 두 경로에 반영된다.
+[전체 흐름으로 돌아가기](#system-overview)
+
+<a name="flow-04"></a>
 
 <details>
-<summary><strong>3. 장치 제어 및 표시</strong></summary>
+<summary><strong>4. 시스템 상태 판단 — 상세 흐름 보기</strong></summary>
 
-운전 상태와 수량을 모터, PIEZO, 7-Segment, LCD에 반영한다.
+유효한 목표와 START로 RUN에 진입하고 STOP에서 기존 목표와 수량을 유지하여 재개한다. 오류 해제 후 RESET으로 복귀한다.
+
+```mermaid
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> RUN : 유효 목표 및 START
+    RUN --> STOP : STOP
+    STOP --> RUN : START
+    RUN --> DONE : 목표 도달
+    IDLE --> ERROR : 오류
+    RUN --> ERROR : 오류
+    STOP --> ERROR : 오류
+    DONE --> ERROR : 오류
+    RUN --> IDLE : RESET
+    STOP --> IDLE : RESET
+    DONE --> IDLE : RESET
+    ERROR --> IDLE : 오류 해제 후 RESET
+```
+
+</details>
+
+[전체 흐름으로 돌아가기](#system-overview)
+
+<a name="flow-05"></a>
+
+<details>
+<summary><strong>5. 장비 및 출력 제어 — 상세 흐름 보기</strong></summary>
+
+운전 허용과 회전 방향으로 모터를 제어하고 완료·오류 이벤트로 경보를 발생시킨다.
 
 ```mermaid
 flowchart TD
     FSM["FACT_FSM"] -->|운전 허용| MOTOR["Step Motor"]
     DATA["전용 레지스터"] -->|회전 방향| MOTOR
     FSM -->|완료·오류 이벤트| PIEZO["PIEZO"]
-    DATA -->|현재·목표 수량| SEG["7-Segment"]
-    FSM -->|현재 상태| LCD["Character LCD"]
-    DATA -->|생산 정보| LCD
 ```
 
 </details>
 
-<details>
-<summary><strong>4. PC에 상태 응답</strong></summary>
+[전체 흐름으로 돌아가기](#system-overview)
 
-PC의 조회 요청에 현재 상태와 수량을 RS-232로 응답한다.
+<a name="flow-06"></a>
+
+<details>
+<summary><strong>6. 상태 표시 및 통신 — 상세 흐름 보기</strong></summary>
+
+수량과 상태를 보드에 표시하고 PC 조회 요청에 RS-232로 응답한다.
 
 ```mermaid
 flowchart TD
+    DATA["전용 레지스터"] -->|현재·목표 수량| SEG["7-Segment"]
+    FSM["FACT_FSM"] -->|현재 상태| LCD["Character LCD"]
+    DATA -->|생산 정보| LCD
     CMD["명령 처리"] -->|조회 요청| STATUS["상태 응답 생성"]
+    FSM -->|상태·오류·운전| STATUS
+    DATA -->|수량·목표·방향| STATUS
+    STATUS --> TX["UART TX"]
+    TX -->|RS-232 송신| PC["PC 터미널"]
+```
+
+</details>
+
+[전체 흐름으로 돌아가기](#system-overview)
+
+### 1.3. Level 2 — 전체 RTL 모듈 연결도
+
+<details>
+<summary><strong>전체 상세 신호 연결도 펼치기</strong></summary>
+
+```mermaid
+flowchart LR
+    BOARD["보드 버튼·스위치"] --> INPUT["입력 동기화·디바운싱"]
+    PC["PC 터미널"] -->|RS-232 수신| RX["UART RX"]
+    INPUT -->|이벤트·목표·방향| CMD["로컬·PC 명령 처리"]
+    RX -->|수신 바이트·유효 신호| CMD
+    CMD -->|운전 명령·제품 감지·오류| FSM["FACT_FSM"]
+    CMD -->|목표·방향 설정값| DATA["전용 레지스터"]
+    FSM["FACT_FSM"] -->|목표 저장·계수 허용·초기화| DATA["전용 레지스터"]
+    DATA -->|현재·목표 수량| ALU["4-bit ALU·목표 비교"]
+    ALU -->|다음 수량| DATA
+    ALU -->|목표 도달 여부| FSM
+    FSM["FACT_FSM"] -->|운전 허용| MOTOR["Step Motor"]
+    DATA["전용 레지스터"] -->|회전 방향| MOTOR
+    FSM -->|완료·오류 이벤트| PIEZO["PIEZO"]
+    DATA -->|현재·목표 수량| SEG["7-Segment"]
+    FSM -->|현재 상태| LCD["Character LCD"]
+    DATA -->|생산 정보| LCD
+    CMD["로컬·PC 명령 처리"] -->|조회 요청| STATUS["상태 응답 생성"]
     FSM["FACT_FSM"] -->|상태·오류·운전| STATUS
     DATA["전용 레지스터"] -->|수량·목표·방향| STATUS
     STATUS --> TX["UART TX"]
@@ -79,6 +197,8 @@ flowchart TD
 ```
 
 </details>
+
+[전체 흐름으로 돌아가기](#system-overview)
 
 ### 모듈별 역할
 
