@@ -7,7 +7,14 @@
 
 ## 1. 모듈 구성과 신호 흐름
 
-### 입력과 명령 처리
+### 전체 흐름
+
+보드 버튼·스위치 또는 PC 명령에서 시작한다. 아래 흐름에서 단계 제목을 클릭하면 해당 단계의 상세 구성도가 바로 펼쳐진다.
+
+<details>
+<summary><strong>1. 입력 받기</strong></summary>
+
+보드 입력과 PC 명령을 FSM이 처리할 수 있는 이벤트로 변환한다.
 
 ```mermaid
 flowchart TD
@@ -19,7 +26,14 @@ flowchart TD
     CMD -->|목표·방향 설정값| DATA["전용 레지스터"]
 ```
 
-### 수량 갱신과 목표 판정
+</details>
+
+↓ 명령과 제품 감지 이벤트
+
+<details>
+<summary><strong>2. 상태와 수량 판단하기</strong></summary>
+
+FSM이 운전 상태를 정하고 ALU가 다음 수량과 목표 도달 여부를 계산한다.
 
 ```mermaid
 flowchart TD
@@ -29,7 +43,14 @@ flowchart TD
     ALU -->|목표 도달 여부| FSM
 ```
 
-### 모터·알림·표시
+</details>
+
+↓ 처리 결과가 아래 두 경로에 반영된다.
+
+<details>
+<summary><strong>3. 장치 제어 및 표시</strong></summary>
+
+운전 상태와 수량을 모터, PIEZO, 7-Segment, LCD에 반영한다.
 
 ```mermaid
 flowchart TD
@@ -41,7 +62,12 @@ flowchart TD
     DATA -->|생산 정보| LCD
 ```
 
-### PC 상태 응답
+</details>
+
+<details>
+<summary><strong>4. PC에 상태 응답</strong></summary>
+
+PC의 조회 요청에 현재 상태와 수량을 RS-232로 응답한다.
 
 ```mermaid
 flowchart TD
@@ -51,6 +77,10 @@ flowchart TD
     STATUS --> TX["UART TX"]
     TX -->|RS-232 송신| PC["PC 터미널"]
 ```
+
+</details>
+
+### 모듈별 역할
 
 | 구성 | 역할 |
 |---|---|
