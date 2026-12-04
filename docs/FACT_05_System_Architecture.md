@@ -7,29 +7,49 @@
 
 ## 1. 모듈 구성과 신호 흐름
 
+### 입력과 명령 처리
+
 ```mermaid
-flowchart LR
+flowchart TD
     BOARD["보드 버튼·스위치"] --> INPUT["입력 동기화·디바운싱"]
     PC["PC 터미널"] -->|RS-232 수신| RX["UART RX"]
     INPUT -->|이벤트·목표·방향| CMD["로컬·PC 명령 처리"]
     RX -->|수신 바이트·유효 신호| CMD
-    CMD -->|START·STOP·RESET·제품 감지·오류| FSM["FACT_FSM"]
+    CMD -->|운전 명령·제품 감지·오류| FSM["FACT_FSM"]
     CMD -->|목표·방향 설정값| DATA["전용 레지스터"]
-    FSM -->|목표 저장·계수 허용·초기화| DATA
+```
+
+### 수량 갱신과 목표 판정
+
+```mermaid
+flowchart TD
+    FSM["FACT_FSM"] -->|목표 저장·계수 허용·초기화| DATA["전용 레지스터"]
     DATA -->|현재·목표 수량| ALU["4-bit ALU·목표 비교"]
     ALU -->|다음 수량| DATA
-    ALU -->|다음 수량의 목표 도달 여부| FSM
-    FSM -->|운전 허용| MOTOR["Step Motor 제어"]
-    DATA -->|회전 방향| MOTOR
-    FSM -->|완료·오류 이벤트| PIEZO["PIEZO 제어"]
-    DATA -->|현재·목표 수량| SEG["7-Segment 제어"]
-    DATA -->|생산 정보| LCD["Character LCD 제어"]
-    FSM -->|현재 상태| LCD
-    FSM -->|상태·오류·운전 제어 상태| STATUS["상태 응답 생성"]
-    DATA -->|수량·목표·방향| STATUS
-    CMD -->|상태 조회 요청| STATUS
-    STATUS -->|송신 데이터| TX["UART TX"]
-    TX -->|RS-232 송신| PC
+    ALU -->|목표 도달 여부| FSM
+```
+
+### 모터·알림·표시
+
+```mermaid
+flowchart TD
+    FSM["FACT_FSM"] -->|운전 허용| MOTOR["Step Motor"]
+    DATA["전용 레지스터"] -->|회전 방향| MOTOR
+    FSM -->|완료·오류 이벤트| PIEZO["PIEZO"]
+    DATA -->|현재·목표 수량| SEG["7-Segment"]
+    FSM -->|현재 상태| LCD["Character LCD"]
+    DATA -->|생산 정보| LCD
+```
+
+### PC 상태 응답
+
+```mermaid
+flowchart TD
+    CMD["명령 처리"] -->|조회 요청| STATUS["상태 응답 생성"]
+    FSM["FACT_FSM"] -->|상태·오류·운전| STATUS
+    DATA["전용 레지스터"] -->|수량·목표·방향| STATUS
+    STATUS --> TX["UART TX"]
+    TX -->|RS-232 송신| PC["PC 터미널"]
 ```
 
 | 구성 | 역할 |
