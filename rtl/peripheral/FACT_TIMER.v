@@ -40,7 +40,7 @@ module FACT_TIMER #(
     // 1. PARAMETER DEFINITION
     // =====================================================
 
-    parameter integer CLK_FREQ_HZ      = 0,
+    parameter integer CLK_FREQ_HZ      = 50000000,
 
     parameter integer DEBOUNCE_TICK_HZ = 1000,
     parameter integer SEG_SCAN_HZ      = 1000,
