@@ -1,0 +1,45 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\user\STM32F411_Projects\FACT\simulation\peripheral
+vFACT_TIMER
+I:g69D:>FKcJ@V]Sm[UR4=3
+V`9:04oZJ`hCk__P]_TLGP3
+Z1 dC:\Users\user\STM32F411_Projects\FACT\simulation\peripheral
+Z2 w1796601530
+8C:/Users/user/STM32F411_Projects/FACT/rtl/peripheral/FACT_TIMER.v
+FC:/Users/user/STM32F411_Projects/FACT/rtl/peripheral/FACT_TIMER.v
+L0 37
+Z3 OV;L;10.1d;51
+r1
+31
+Z4 o-work work -O0
+n@f@a@c@t_@t@i@m@e@r
+!i10b 1
+!s100 kgf;FHkid?nWCZTIF^e`C0
+!s85 0
+!s108 1796621209.988000
+!s107 C:/Users/user/STM32F411_Projects/FACT/rtl/peripheral/FACT_TIMER.v|
+!s90 -reportprogress|300|-work|work|C:/Users/user/STM32F411_Projects/FACT/rtl/peripheral/FACT_TIMER.v|
+!s101 -O0
+vTB_FACT_TIMER
+!i10b 1
+!s100 9KSU6>Sa20TM@LGZ51e2L2
+Icz8k`eM3Tf5i?LH78n^lZ3
+VO>Z^@_^6AYJ1H:A;Ki=^<0
+R1
+R2
+8C:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_TIMER.v
+FC:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_TIMER.v
+L0 36
+R3
+r1
+!s85 0
+31
+!s108 1796621226.269000
+!s107 C:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_TIMER.v|
+!s90 -reportprogress|300|-work|work|C:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_TIMER.v|
+!s101 -O0
+R4
+n@t@b_@f@a@c@t_@t@i@m@e@r
