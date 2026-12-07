@@ -8,25 +8,23 @@
 
 ## 1. 모듈 정보
 
-| 항목 | 내용 |
+| Item | Description |
 |---|---|
 | Project | F.A.C.T. |
-| Project Version | V1.0 |
 | Module ID | B-05 |
 | Module Name | FACT_PIEZO_CTRL |
-| RTL File | FACT_PIEZO_CTRL.v |
-| Document Version | V1.0 |
-| Developer | Developer B |
-| Date | 2026.12.07 |
-| FPGA Board | HBE-Combo III |
-| RTL Tool | Quartus II 13.0.1 SP1 Web Edition |
+| Document | FACT_PIEZO_CTRL_README.md |
+| Document Version | V1.1 |
+| RTL Version | V1.0 |
+| Testbench Version | V1.0 |
+| Author | Developer B |
+| Last Updated | 2026.12.07 |
+| Target Board | HBE-Combo III |
+| HDL | Verilog-2001 |
+| Synthesis Tool | Quartus II 13.0.1 SP1 |
 | Simulation Tool | ModelSim |
-| Design Language | Verilog-2001 HDL |
-| System Clock | 50 MHz (Board B 기준) |
-| Git Branch | main |
-| Development Status | IN_PROGRESS |
+| Development Status | RTL / Testbench Implemented |
 | Verification Status | PENDING |
-| Document Status | 공동 검토 예정 |
 
 ---
 
