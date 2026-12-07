@@ -1,0 +1,45 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\user\FACT_Projects\FACT\simulation\core
+vFACT_REG
+IoIcYQZOdI5`XUdL<1_b>i3
+V5Macoz]3YXP^nm?KO>OA61
+Z1 dC:\Users\user\FACT_Projects\FACT\simulation\core
+Z2 w1796609162
+8C:/Users/user/FACT_Projects/FACT/rtl/core/FACT_REG.v
+FC:/Users/user/FACT_Projects/FACT/rtl/core/FACT_REG.v
+L0 28
+Z3 OV;L;10.1d;51
+r1
+31
+Z4 o-work work -O0
+n@f@a@c@t_@r@e@g
+!i10b 1
+!s100 [O?kK50?8IS1^8NQS=[[53
+!s85 0
+!s108 1796625852.266000
+!s107 C:/Users/user/FACT_Projects/FACT/rtl/core/FACT_REG.v|
+!s90 -reportprogress|300|-work|work|C:/Users/user/FACT_Projects/FACT/rtl/core/FACT_REG.v|
+!s101 -O0
+vTB_FACT_REG
+!i10b 1
+!s100 9lU3hZ8Xaz2QTL<4^C_d43
+ID[=Pc:`lz1SFAPERX?GaK1
+Va;Jf^9nWjSCmLVBZ5YFhQ1
+R1
+R2
+8C:/Users/user/FACT_Projects/FACT/simulation/core/TB_FACT_REG.v
+FC:/Users/user/FACT_Projects/FACT/simulation/core/TB_FACT_REG.v
+L0 34
+R3
+r1
+!s85 0
+31
+!s108 1796625852.371000
+!s107 C:/Users/user/FACT_Projects/FACT/simulation/core/TB_FACT_REG.v|
+!s90 -reportprogress|300|-work|work|C:/Users/user/FACT_Projects/FACT/simulation/core/TB_FACT_REG.v|
+!s101 -O0
+R4
+n@t@b_@f@a@c@t_@r@e@g
