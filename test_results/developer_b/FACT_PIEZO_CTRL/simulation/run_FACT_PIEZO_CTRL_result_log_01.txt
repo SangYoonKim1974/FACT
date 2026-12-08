@@ -1,0 +1,71 @@
+# 
+# ========================================
+#  F.A.C.T. V1.0
+#  FACT_PIEZO_CTRL TESTBENCH
+#  Developer B
+# ========================================
+# System Clock Period : 20 ns
+# DONE Half Ticks     : 5
+# DONE Duration Ticks : 5000
+# ERROR Half Ticks    : 10
+# ERROR ON Ticks      : 2000
+# ERROR OFF Ticks     : 2000
+# ERROR Repeat Count  : 3
+# ERROR Total Ticks   : 12000
+# ========================================
+# 
+# [PASS] TC-PIEZO-001 Hardware RESET
+# [PASS] TC-PIEZO-002 IDLE Silence
+# [PASS] TC-PIEZO-003 RUN No Event
+# [PASS] TC-PIEZO-004 STOP No Event
+# [PASS] TC-PIEZO-005 DONE Event
+# [PASS] TC-PIEZO-006 ERROR Event
+# [PASS] TC-PIEZO-007 Held DONE Input
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-008 Held ERROR Input
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-009 ERROR Priority
+# [PASS] TC-PIEZO-010 RESET During Sound
+# [PASS] TC-PIEZO-011 Sound Duration
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-012 Sound Frequency
+# [PASS] TC-PIEZO-013 Logical RESET
+#   Observed ERROR repetitions : 3
+# [PASS] TC-PIEZO-014 ERROR Repeat Count
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-015 ERROR ON/OFF Timing
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-016 ERROR During DONE
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-017 DONE During ERROR
+# [PASS] TC-PIEZO-018 Event Without Tick
+# [PASS] TC-PIEZO-019 Invalid Parameter
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-020 New Event After Completion
+# 
+# ========================================
+#  FACT_PIEZO_CTRL TEST SUMMARY
+# ========================================
+#  TOTAL TEST CASES : 20
+#  PASS             : 20
+#  FAIL             : 0
+#  FINAL RESULT     : PASS
+# ========================================
+# 
+# ** Note: $finish    : C:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_PIEZO_CTRL.v(1434)
+#    Time: 10666291 ns  Iteration: 0  Instance: /TB_FACT_PIEZO_CTRL
+# Break in Module TB_FACT_PIEZO_CTRL at C:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_PIEZO_CTRL.v line 1434

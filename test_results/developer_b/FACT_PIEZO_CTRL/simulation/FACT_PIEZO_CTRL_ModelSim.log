@@ -1,0 +1,362 @@
+
+transcript on
+
+
+# ==========================================================
+# 7. DISPLAY PROJECT INFORMATION
+# ==========================================================
+
+puts ""
+# 
+puts "=========================================="
+# ==========================================
+puts " F.A.C.T. V1.0"
+#  F.A.C.T. V1.0
+puts " FACT_PIEZO_CTRL SIMULATION"
+#  FACT_PIEZO_CTRL SIMULATION
+puts " Developer B"
+#  Developer B
+puts "=========================================="
+# ==========================================
+
+puts "Project Root : $PROJECT_ROOT"
+# Project Root : C:/Users/user/STM32F411_Projects/FACT
+puts "RTL File     : $RTL_FILE"
+# RTL File     : C:/Users/user/STM32F411_Projects/FACT/rtl/peripheral/FACT_PIEZO_CTRL.v
+puts "TB File      : $TB_FILE"
+# TB File      : C:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_PIEZO_CTRL.v
+puts "Result Dir   : $RESULT_DIR"
+# Result Dir   : C:/Users/user/STM32F411_Projects/FACT/test_results/developer_b/FACT_PIEZO_CTRL/simulation
+
+puts "=========================================="
+# ==========================================
+puts ""
+# 
+
+
+# ==========================================================
+# 8. CREATE WORK LIBRARY
+# ==========================================================
+
+if {![file exists $WORK_DIR]} {
+
+    vlib $WORK_DIR
+
+}
+
+vmap work $WORK_DIR
+# Modifying modelsim.ini
+
+
+# ==========================================================
+# 9. COMPILE RTL SOURCE
+# ==========================================================
+
+puts ""
+# 
+puts "Compiling FACT_PIEZO_CTRL.v"
+# Compiling FACT_PIEZO_CTRL.v
+puts ""
+# 
+
+vlog -work work $RTL_FILE
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module FACT_PIEZO_CTRL
+# 
+# Top level modules:
+# 	FACT_PIEZO_CTRL
+
+
+# ==========================================================
+# 10. COMPILE TESTBENCH
+# ==========================================================
+
+puts ""
+# 
+puts "Compiling TB_FACT_PIEZO_CTRL.v"
+# Compiling TB_FACT_PIEZO_CTRL.v
+puts ""
+# 
+
+vlog -work work $TB_FILE
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module TB_FACT_PIEZO_CTRL
+# 
+# Top level modules:
+# 	TB_FACT_PIEZO_CTRL
+
+# ==========================================================
+# 11. LOAD SIMULATION
+# ==========================================================
+
+puts ""
+# 
+puts "Loading TB_FACT_PIEZO_CTRL"
+# Loading TB_FACT_PIEZO_CTRL
+puts ""
+# 
+
+vsim -t 1ps \
+    -onfinish stop \
+    -voptargs=+acc \
+    work.TB_FACT_PIEZO_CTRL
+# vsim -voptargs=+acc -onfinish stop -t 1ps work.TB_FACT_PIEZO_CTRL 
+# Loading work.TB_FACT_PIEZO_CTRL
+# Loading work.FACT_PIEZO_CTRL
+# ==========================================================
+# 12. FINISH BEHAVIOR
+# ==========================================================
+# Finish behavior is configured by
+# the vsim -onfinish stop option.
+# ==========================================================
+# 13. WAVEFORM INITIALIZATION
+# ==========================================================
+view wave
+# .main_pane.wave.interior.cs.body.pw.wf
+catch {delete wave *}
+# 0
+# ==========================================================
+# 14. SYSTEM SIGNAL
+# ==========================================================
+add wave -divider "SYSTEM CLOCK AND RESET"
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/CLK
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/RESETN
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/cmd_reset
+# ==========================================================
+# 15. EVENT INPUT SIGNAL
+# ==========================================================
+
+add wave -divider "EVENT INPUT"
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/done_pulse
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/error_pulse
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/piezo_tick_en
+
+
+# ==========================================================
+# 16. EVENT EDGE DETECTION
+# ==========================================================
+
+add wave -divider "EVENT EDGE DETECTION"
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/u_dut/done_pulse_d
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/u_dut/error_pulse_d
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/u_dut/done_event
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/u_dut/error_event
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/u_dut/error_active
+
+
+# ==========================================================
+# 17. INTERNAL FSM
+# ==========================================================
+
+add wave -divider "PIEZO SOUND FSM"
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/u_dut/sound_state
+
+
+# ==========================================================
+# 18. INTERNAL COUNTER
+# ==========================================================
+
+add wave -divider "PIEZO TIMING COUNTER"
+
+add wave -radix unsigned \
+    sim:/TB_FACT_PIEZO_CTRL/u_dut/tone_cnt
+
+add wave -radix unsigned \
+    sim:/TB_FACT_PIEZO_CTRL/u_dut/duration_cnt
+
+add wave -radix unsigned \
+    sim:/TB_FACT_PIEZO_CTRL/u_dut/repeat_cnt
+
+
+# ==========================================================
+# 19. PIEZO OUTPUT
+# ==========================================================
+
+add wave -divider "PIEZO OUTPUT"
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/PIEZO
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/invalid_piezo
+
+
+# ==========================================================
+# 20. TEST RESULT
+# ==========================================================
+
+add wave -divider "TEST RESULT"
+
+add wave -radix unsigned \
+    sim:/TB_FACT_PIEZO_CTRL/test_count
+
+add wave -radix unsigned \
+    sim:/TB_FACT_PIEZO_CTRL/pass_count
+
+add wave -radix unsigned \
+    sim:/TB_FACT_PIEZO_CTRL/fail_count
+
+add wave -radix binary \
+    sim:/TB_FACT_PIEZO_CTRL/test_ok
+
+
+# ==========================================================
+# 21. WAVEFORM DISPLAY CONFIGURATION
+# ==========================================================
+
+configure wave -namecolwidth 280
+
+configure wave -valuecolwidth 100
+
+configure wave -timelineunits us
+
+configure wave -signalnamewidth 1
+
+
+# ==========================================================
+# 22. RUN SIMULATION
+# ==========================================================
+
+puts ""
+# 
+puts "=========================================="
+# ==========================================
+puts " START FACT_PIEZO_CTRL SIMULATION"
+#  START FACT_PIEZO_CTRL SIMULATION
+puts "=========================================="
+# ==========================================
+puts ""
+# 
+
+run -all
+# 
+# ========================================
+#  F.A.C.T. V1.0
+#  FACT_PIEZO_CTRL TESTBENCH
+#  Developer B
+# ========================================
+# System Clock Period : 20 ns
+# DONE Half Ticks     : 5
+# DONE Duration Ticks : 5000
+# ERROR Half Ticks    : 10
+# ERROR ON Ticks      : 2000
+# ERROR OFF Ticks     : 2000
+# ERROR Repeat Count  : 3
+# ERROR Total Ticks   : 12000
+# ========================================
+# 
+# [PASS] TC-PIEZO-001 Hardware RESET
+# [PASS] TC-PIEZO-002 IDLE Silence
+# [PASS] TC-PIEZO-003 RUN No Event
+# [PASS] TC-PIEZO-004 STOP No Event
+# [PASS] TC-PIEZO-005 DONE Event
+# [PASS] TC-PIEZO-006 ERROR Event
+# [PASS] TC-PIEZO-007 Held DONE Input
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-008 Held ERROR Input
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-009 ERROR Priority
+# [PASS] TC-PIEZO-010 RESET During Sound
+# [PASS] TC-PIEZO-011 Sound Duration
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-012 Sound Frequency
+# [PASS] TC-PIEZO-013 Logical RESET
+#   Observed ERROR repetitions : 3
+# [PASS] TC-PIEZO-014 ERROR Repeat Count
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-015 ERROR ON/OFF Timing
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-016 ERROR During DONE
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-017 DONE During ERROR
+# [PASS] TC-PIEZO-018 Event Without Tick
+# [PASS] TC-PIEZO-019 Invalid Parameter
+#   ERROR repetition 1 checked
+#   ERROR repetition 2 checked
+#   ERROR repetition 3 checked
+# [PASS] TC-PIEZO-020 New Event After Completion
+# 
+# ========================================
+#  FACT_PIEZO_CTRL TEST SUMMARY
+# ========================================
+#  TOTAL TEST CASES : 20
+#  PASS             : 20
+#  FAIL             : 0
+#  FINAL RESULT     : PASS
+# ========================================
+# 
+# ** Note: $finish    : C:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_PIEZO_CTRL.v(1434)
+#    Time: 10666291 ns  Iteration: 0  Instance: /TB_FACT_PIEZO_CTRL
+# Break in Module TB_FACT_PIEZO_CTRL at C:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_PIEZO_CTRL.v line 1434
+
+
+# ==========================================================
+# 23. FINAL WAVEFORM DISPLAY
+# ==========================================================
+
+wave zoom full
+# {0 ps} {11199605550 ps}
+
+
+# ==========================================================
+# 24. FINAL MESSAGE
+# ==========================================================
+
+puts ""
+# 
+puts "=========================================="
+# ==========================================
+puts " FACT_PIEZO_CTRL SIMULATION FINISHED"
+#  FACT_PIEZO_CTRL SIMULATION FINISHED
+puts "=========================================="
+# ==========================================
+
+puts "Check FINAL RESULT in Transcript."
+# Check FINAL RESULT in Transcript.
+
+puts "Transcript Log:"
+# Transcript Log:
+puts [file join \
+    $RESULT_DIR FACT_PIEZO_CTRL_ModelSim.log]
+# C:/Users/user/STM32F411_Projects/FACT/test_results/developer_b/FACT_PIEZO_CTRL/simulation/FACT_PIEZO_CTRL_ModelSim.log
+
+puts "=========================================="
+# ==========================================
+puts ""
+# 
