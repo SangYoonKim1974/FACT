@@ -55,10 +55,40 @@ puts ""
 # 3. PROJECT PATH CONFIGURATION
 # ==========================================================
 
-set SCRIPT_DIR [file dirname [file normalize [info script]]]
+set SEARCH_DIR [file normalize [pwd]]
 
-set PROJECT_ROOT [file normalize \
-    [file join $SCRIPT_DIR ../..]]
+set PROJECT_ROOT ""
+
+while {1} {
+
+    set CHECK_RTL [file join \
+        $SEARCH_DIR rtl peripheral FACT_TIMER.v]
+
+    set CHECK_TB [file join \
+        $SEARCH_DIR simulation peripheral TB_FACT_TIMER.v]
+
+    if {[file isfile $CHECK_RTL] &&
+        [file isfile $CHECK_TB]} {
+
+        set PROJECT_ROOT $SEARCH_DIR
+
+        break
+    }
+
+    set PARENT_DIR [file dirname $SEARCH_DIR]
+
+    if {$PARENT_DIR eq $SEARCH_DIR} {
+        break
+    }
+
+    set SEARCH_DIR $PARENT_DIR
+}
+
+if {$PROJECT_ROOT eq ""} {
+
+    error "FACT project root not found. Check current directory."
+
+}
 
 set RTL_DIR [file join \
     $PROJECT_ROOT rtl peripheral]
@@ -66,8 +96,10 @@ set RTL_DIR [file join \
 set TB_DIR [file join \
     $PROJECT_ROOT simulation peripheral]
 
+set SCRIPT_DIR $TB_DIR
+
 set WORK_DIR [file join \
-    $SCRIPT_DIR work]
+    $SCRIPT_DIR work_timer]
 
 
 # ==========================================================
