@@ -2,9 +2,10 @@
 # Project     : F.A.C.T.
 # Description : FACT_PIEZO_CTRL ModelSim Simulation Script
 # File Name   : run_FACT_PIEZO_CTRL.do
-# Version     : V1.0
-# Date        : 2026.12.07
+# Version     : V1.1
+# Date        : 2026.12.08
 # Author      : Developer B
+# Status      : REVISION
 # Board       : HBE-Combo III
 # Tool        : ModelSim
 # Status      : DRAFT
@@ -30,6 +31,9 @@
 # Revision History
 # ----------------------------------------------------------
 # V1.0 : Initial ModelSim simulation script
+# V1.1 : Fix project root detection
+#        Fix ModelSim finish behavior
+#        Improve simulation result directory
 # ==========================================================
 
 
@@ -51,10 +55,36 @@ catch {quit -sim}
 # 3. PATH DEFINITION
 # ==========================================================
 
-set SCRIPT_DIR [file dirname [file normalize [info script]]]
+set SEARCH_DIR [file normalize [pwd]]
+set PROJECT_ROOT ""
 
-set PROJECT_ROOT [file normalize \
-    [file join $SCRIPT_DIR ../..]]
+while {1} {
+
+    if {
+        [file exists [file join $SEARCH_DIR rtl peripheral FACT_PIEZO_CTRL.v]] &&
+        [file exists [file join $SEARCH_DIR simulation peripheral TB_FACT_PIEZO_CTRL.v]]
+    } {
+
+        set PROJECT_ROOT $SEARCH_DIR
+        break
+
+    }
+
+    set PARENT_DIR [file dirname $SEARCH_DIR]
+
+    if {$PARENT_DIR eq $SEARCH_DIR} {
+        break
+    }
+
+    set SEARCH_DIR $PARENT_DIR
+
+}
+
+if {$PROJECT_ROOT eq ""} {
+
+    error "FACT Project Root not found. Change directory to FACT Project Root."
+
+}
 
 set RTL_DIR [file join \
     $PROJECT_ROOT rtl peripheral]
@@ -62,8 +92,11 @@ set RTL_DIR [file join \
 set SIM_DIR [file join \
     $PROJECT_ROOT simulation peripheral]
 
+set SCRIPT_DIR $SIM_DIR
+
 set RESULT_DIR [file join \
-    $PROJECT_ROOT test_results developer_b]
+    $PROJECT_ROOT test_results developer_b \
+    FACT_PIEZO_CTRL simulation]
 
 set WORK_DIR [file join \
     $SIM_DIR work_piezo]
@@ -73,6 +106,13 @@ set RTL_FILE [file join \
 
 set TB_FILE [file join \
     $SIM_DIR TB_FACT_PIEZO_CTRL.v]
+
+puts "Project Root Detection : SUCCESS"
+puts "Project Root           : $PROJECT_ROOT"
+puts "RTL Directory          : $RTL_DIR"
+puts "Simulation Directory   : $SIM_DIR"
+puts "Result Directory       : $RESULT_DIR"
+puts "Work Directory         : $WORK_DIR"
 
 
 # ==========================================================
@@ -163,7 +203,6 @@ puts ""
 
 vlog -work work $TB_FILE
 
-
 # ==========================================================
 # 11. LOAD SIMULATION
 # ==========================================================
@@ -173,30 +212,22 @@ puts "Loading TB_FACT_PIEZO_CTRL"
 puts ""
 
 vsim -t 1ps \
+    -onfinish stop \
     -voptargs=+acc \
     work.TB_FACT_PIEZO_CTRL
-
-
 # ==========================================================
 # 12. FINISH BEHAVIOR
 # ==========================================================
-
-onfinish stop
-
-
+# Finish behavior is configured by
+# the vsim -onfinish stop option.
 # ==========================================================
 # 13. WAVEFORM INITIALIZATION
 # ==========================================================
-
 view wave
-
 catch {delete wave *}
-
-
 # ==========================================================
 # 14. SYSTEM SIGNAL
 # ==========================================================
-
 add wave -divider "SYSTEM CLOCK AND RESET"
 
 add wave -radix binary \
@@ -207,8 +238,6 @@ add wave -radix binary \
 
 add wave -radix binary \
     sim:/TB_FACT_PIEZO_CTRL/cmd_reset
-
-
 # ==========================================================
 # 15. EVENT INPUT SIGNAL
 # ==========================================================
