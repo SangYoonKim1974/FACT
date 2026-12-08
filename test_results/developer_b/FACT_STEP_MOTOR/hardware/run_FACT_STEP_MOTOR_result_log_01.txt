@@ -1,0 +1,210 @@
+# 
+# ========================================
+#  F.A.C.T. STEP MOTOR VERIFICATION
+#  TB_FACT_STEP_MOTOR V1.0
+# ========================================
+# 
+# ----------------------------------------
+# TC-MOTOR-001 START
+# ----------------------------------------
+# [OK] Expected=0000 Actual=0000 Time=21000
+# [OK] Expected=0000 Actual=0000 Time=71000
+# [PASS] TC-MOTOR-001
+# 
+# ----------------------------------------
+# TC-MOTOR-002 START
+# ----------------------------------------
+# [OK] Expected=0000 Actual=0000 Time=171000
+# [PASS] TC-MOTOR-002
+# 
+# ----------------------------------------
+# TC-MOTOR-003 START
+# ----------------------------------------
+# [OK] Expected=1100 Actual=1100 Time=271000
+# [PASS] TC-MOTOR-003
+# 
+# ----------------------------------------
+# TC-MOTOR-004 START
+# ----------------------------------------
+# [OK] Expected=1100 Actual=1100 Time=371000
+# [OK] Expected=0100 Actual=0100 Time=400000
+# [OK] Expected=0110 Actual=0110 Time=440000
+# [OK] Expected=0010 Actual=0010 Time=480000
+# [OK] Expected=0011 Actual=0011 Time=520000
+# [OK] Expected=0001 Actual=0001 Time=560000
+# [OK] Expected=1001 Actual=1001 Time=600000
+# [OK] Expected=1000 Actual=1000 Time=640000
+# [PASS] TC-MOTOR-004
+# 
+# ----------------------------------------
+# TC-MOTOR-005 START
+# ----------------------------------------
+# [OK] Expected=1100 Actual=1100 Time=751000
+# [OK] Expected=1000 Actual=1000 Time=780000
+# [OK] Expected=1001 Actual=1001 Time=820000
+# [OK] Expected=0001 Actual=0001 Time=860000
+# [OK] Expected=0011 Actual=0011 Time=900000
+# [OK] Expected=0010 Actual=0010 Time=940000
+# [OK] Expected=0110 Actual=0110 Time=980000
+# [OK] Expected=0100 Actual=0100 Time=1020000
+# [PASS] TC-MOTOR-005
+# 
+# ----------------------------------------
+# TC-MOTOR-006 START
+# ----------------------------------------
+# [OK] Expected=1000 Actual=1000 Time=1400000
+# [OK] Expected=1100 Actual=1100 Time=1440000
+# [PASS] TC-MOTOR-006
+# 
+# ----------------------------------------
+# TC-MOTOR-007 START
+# ----------------------------------------
+# [OK] Expected=1100 Actual=1100 Time=1551000
+# [OK] Expected=1000 Actual=1000 Time=1580000
+# [PASS] TC-MOTOR-007
+# 
+# ----------------------------------------
+# TC-MOTOR-008 START
+# ----------------------------------------
+# [OK] Expected=0100 Actual=0100 Time=1720000
+# [OK] Expected=0100 Actual=0100 Time=2111000
+# [PASS] TC-MOTOR-008
+# 
+# ----------------------------------------
+# TC-MOTOR-009 START
+# ----------------------------------------
+# [OK] Expected=0100 Actual=0100 Time=2240000
+# [OK] Expected=0000 Actual=0000 Time=2271000
+# [OK] Expected=0000 Actual=0000 Time=2471000
+# [PASS] TC-MOTOR-009
+# 
+# ----------------------------------------
+# TC-MOTOR-010 START
+# ----------------------------------------
+# [OK] Expected=0100 Actual=0100 Time=2600000
+# [OK] Expected=0000 Actual=0000 Time=2631000
+# [OK] Expected=0100 Actual=0100 Time=2671000
+# [PASS] TC-MOTOR-010
+# 
+# ----------------------------------------
+# TC-MOTOR-011 START
+# ----------------------------------------
+# [OK] Expected=0010 Actual=0010 Time=2880000
+# [OK] Expected=0000 Actual=0000 Time=2911000
+# [OK] Step index retained: 3
+# [PASS] TC-MOTOR-011
+# 
+# ----------------------------------------
+# TC-MOTOR-012 START
+# ----------------------------------------
+# [OK] Expected=0010 Actual=0010 Time=3320000
+# [OK] Expected=0000 Actual=0000 Time=3351000
+# [OK] Expected=0010 Actual=0010 Time=3371000
+# [OK] Expected=0011 Actual=0011 Time=3400000
+# [PASS] TC-MOTOR-012
+# 
+# ----------------------------------------
+# TC-MOTOR-013 START
+# ----------------------------------------
+# [OK] Expected=0010 Actual=0010 Time=3620000
+# [OK] Expected=0010 Actual=0010 Time=3651000
+# [OK] Expected=0110 Actual=0110 Time=3680000
+# [OK] Expected=0100 Actual=0100 Time=3720000
+# [OK] Expected=1100 Actual=1100 Time=3760000
+# [PASS] TC-MOTOR-013
+# 
+# ----------------------------------------
+# TC-MOTOR-014 START
+# ----------------------------------------
+# [OK] Expected=0110 Actual=0110 Time=3940000
+# [OK] Expected=0000 Actual=0000 Time=3943000
+# [OK] Step index reset completed
+# [OK] Expected=0000 Actual=0000 Time=4011000
+# [PASS] TC-MOTOR-014
+# 
+# ----------------------------------------
+# TC-MOTOR-015 START
+# ----------------------------------------
+# [OK] Expected=1100 Actual=1100 Time=4111000
+# [OK] Expected=0100 Actual=0100 Time=4140000
+# [OK] Expected=0110 Actual=0110 Time=4180000
+# [OK] Expected=0010 Actual=0010 Time=4220000
+# [OK] Expected=0011 Actual=0011 Time=4260000
+# [OK] Expected=0001 Actual=0001 Time=4300000
+# [OK] Expected=1001 Actual=1001 Time=4340000
+# [OK] Expected=1000 Actual=1000 Time=4380000
+# [OK] Expected=1100 Actual=1100 Time=4420000
+# [OK] Expected=0100 Actual=0100 Time=4460000
+# [OK] Expected=0110 Actual=0110 Time=4500000
+# [OK] Expected=0010 Actual=0010 Time=4540000
+# [OK] Expected=0011 Actual=0011 Time=4580000
+# [OK] Expected=0001 Actual=0001 Time=4620000
+# [OK] Expected=1001 Actual=1001 Time=4660000
+# [OK] Expected=1000 Actual=1000 Time=4700000
+# [OK] Expected=1100 Actual=1100 Time=4740000
+# [OK] Expected=0100 Actual=0100 Time=4780000
+# [OK] Expected=0110 Actual=0110 Time=4820000
+# [OK] Expected=0010 Actual=0010 Time=4860000
+# [OK] Expected=0011 Actual=0011 Time=4900000
+# [OK] Expected=0001 Actual=0001 Time=4940000
+# [OK] Expected=1001 Actual=1001 Time=4980000
+# [OK] Expected=1000 Actual=1000 Time=5020000
+# [OK] Expected=1100 Actual=1100 Time=5060000
+# [OK] Expected=0000 Actual=0000 Time=5091000
+# [OK] Expected=1100 Actual=1100 Time=5111000
+# [OK] Expected=1000 Actual=1000 Time=5140000
+# [OK] Expected=1001 Actual=1001 Time=5180000
+# [OK] Expected=0001 Actual=0001 Time=5220000
+# [OK] Expected=0011 Actual=0011 Time=5260000
+# [OK] Expected=0010 Actual=0010 Time=5300000
+# [OK] Expected=0110 Actual=0110 Time=5340000
+# [OK] Expected=0100 Actual=0100 Time=5380000
+# [OK] Expected=1100 Actual=1100 Time=5420000
+# [OK] Expected=1000 Actual=1000 Time=5460000
+# [OK] Expected=1001 Actual=1001 Time=5500000
+# [OK] Expected=0001 Actual=0001 Time=5540000
+# [OK] Expected=0011 Actual=0011 Time=5580000
+# [OK] Expected=0010 Actual=0010 Time=5620000
+# [OK] Expected=0110 Actual=0110 Time=5660000
+# [OK] Expected=0100 Actual=0100 Time=5700000
+# [OK] Expected=1100 Actual=1100 Time=5740000
+# [OK] Expected=1000 Actual=1000 Time=5780000
+# [OK] Expected=1001 Actual=1001 Time=5820000
+# [OK] Expected=0001 Actual=0001 Time=5860000
+# [OK] Expected=0011 Actual=0011 Time=5900000
+# [OK] Expected=0010 Actual=0010 Time=5940000
+# [OK] Expected=0110 Actual=0110 Time=5980000
+# [OK] Expected=0100 Actual=0100 Time=6020000
+# [OK] Expected=1100 Actual=1100 Time=6060000
+# [OK] Expected=0000 Actual=0000 Time=6091000
+# [PASS] TC-MOTOR-015
+# 
+# ----------------------------------------
+# TC-MOTOR-016 START
+# ----------------------------------------
+# [OK] Expected=0000 Actual=0000 Time=6200000
+# [OK] Expected=0000 Actual=0000 Time=6240000
+# [OK] Expected=0000 Actual=0000 Time=6280000
+# [OK] Expected=0000 Actual=0000 Time=6320000
+# [OK] Expected=0000 Actual=0000 Time=6360000
+# [OK] Expected=0000 Actual=0000 Time=6400000
+# [OK] Expected=0000 Actual=0000 Time=6440000
+# [OK] Expected=0000 Actual=0000 Time=6480000
+# [OK] Expected=0000 Actual=0000 Time=6520000
+# [OK] Expected=0000 Actual=0000 Time=6560000
+# [OK] Disabled step input ignored
+# [OK] Expected=1100 Actual=1100 Time=6591000
+# [OK] Expected=0000 Actual=0000 Time=6611000
+# [PASS] TC-MOTOR-016
+# 
+# ========================================
+#  F.A.C.T. VERIFICATION SUMMARY
+#  Module : FACT_STEP_MOTOR
+# ========================================
+# Total Test Cases : 16
+# PASS Count       : 16
+# FAIL Count       : 0
+# FINAL RESULT     : PASS
+# ========================================
+# ** Note: $finish    : C:/Users/user/STM32F411_Projects/FACT/simulation/peripheral/TB_FACT_STEP_MOTOR.v(938)
+#    Time: 6711 ns  Iteration: 0  Instance: /TB_FACT_STEP_MOTOR
